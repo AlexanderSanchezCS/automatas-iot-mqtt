@@ -45,11 +45,16 @@ En el modo `vivo`:
 | `jflap/` | Archivos `.jff` de los autómatas y de la gramática |
 | `docs/capturas/` | Figuras del informe |
 
+## Resultados
+- 129 pruebas automáticas aprobadas (`python -m pytest`).
+- Archivos JFLAP: `er1*.jff` y `er2*.jff` (ER → AFN → AFD → AFD mínimo), `afd_dispositivo.jff`, `glc_reglas.jff` y `glc_ambigua.jff`.
+- Las capturas `docs/capturas/figNN_*.png` corresponden a la Figura NN del informe.
+
 ## Integrantes
 | Integrante | GitHub | Rol |
 |---|---|---|
-| Alexander Sánchez | AlexanderSanchezCS | Coordinación |
-| Mateo Rojas | Mateo18xd | Nivel léxico |
-| Cristhian Valverde | Cristhval | Autómatas |
+| Alexander Antonio Sánchez Azuero | AlexanderSanchezCS | Coordinación |
+| Mateo Rojas | Mateo18xd | Nivel léxico e integración |
+| Cristhian Valverde | Cristhval | Autómatas en JFLAP |
 | Ariel Tandazo | tandazodev | Gramática |
-| Jean | Jean1204-code | Implementación y pruebas |
+| Jean Encalada | Jean1204-code | Implementación y pruebas |

@@ -1,5 +1,9 @@
 
-"""Simulador del AFD de un dispositivo IoT."""
+"""Nivel de estados: simulador del AFD de un dispositivo IoT.
+
+Patrón de diseño State dirigido por tabla: la función de transición δ se guarda
+en un diccionario y el simulador solo consulta la tabla para cambiar de estado.
+"""
 
 # Estados del dispositivo
 APAGADO = "APAGADO"
