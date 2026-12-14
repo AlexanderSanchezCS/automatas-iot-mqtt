@@ -64,8 +64,67 @@ def arbol(pasos, G=GLC):
     return raiz
 
 
-def texto_arbol(nodo, nivel=0):
-    return "\n".join(["   " * nivel + nodo[0]] + [texto_arbol(h, nivel + 1) for h in nodo[1]])
+def _bloque(nodo):
+    """Construye recursivamente un subárbol como bloque (filas, ancho, centro)."""
+    simbolo, hijos = nodo
+    if not hijos:
+        return [f"({simbolo})"], 3, 1
+
+    bloques = [_bloque(hijo) for hijo in hijos]
+    offsets, ancho = [], 0
+    for filas, ancho_hijo, _ in bloques:
+        offsets.append(ancho)
+        ancho += ancho_hijo + 1
+    ancho -= 1
+    centros = [offset + bloque[2] for offset, bloque in zip(offsets, bloques)]
+    centro = centros[0] if len(centros) == 1 else (centros[0] + centros[-1]) // 2
+    inicio = centro - 1
+
+    fila_nodo = [" "] * ancho
+    fila_nodo[inicio:inicio + 3] = f"({simbolo})"
+    if len(centros) == 1:
+        fila_conector = [" "] * ancho
+        fila_conector[centros[0]] = "│"
+    else:
+        fila_conector = [" "] * ancho
+        for columna in range(centros[0], centros[-1] + 1):
+            fila_conector[columna] = "─"
+        for indice, columna in enumerate(centros):
+            fila_conector[columna] = "┌" if indice == 0 else (
+                "┐" if indice == len(centros) - 1 else "┬"
+            )
+        fila_conector[centro] = "┼" if centro in centros else "┴"
+
+    alto = max(len(bloque[0]) for bloque in bloques)
+    filas_hijos = []
+    for fila in range(alto):
+        partes = []
+        for indice, (filas, ancho_hijo, _) in enumerate(bloques):
+            partes.append(filas[fila].ljust(ancho_hijo) if fila < len(filas) else " " * ancho_hijo)
+            if indice < len(bloques) - 1:
+                partes.append(" ")
+        filas_hijos.append("".join(partes))
+    return ["".join(fila_nodo), "".join(fila_conector)] + filas_hijos, ancho, centro
+
+
+def texto_arbol(nodo, color=True):
+    """Dibuja el árbol de arriba hacia abajo con Composite, combinando los subárboles."""
+    filas, _, _ = _bloque(nodo)
+    filas = [fila.rstrip() for fila in filas]
+    if color:
+        filas = [
+            re.sub(
+                r"[│─┌┐┬┴┼]|\((.)\)",
+                lambda m: (
+                    "\033[90m" + m[0] + "\033[0m"
+                    if m[0] in "│─┌┐┬┴┼"
+                    else ("\033[1;34m" if m[1] in GLC else "\033[1;32m") + m[0] + "\033[0m"
+                ),
+                fila,
+            )
+            for fila in filas
+        ]
+    return "\n".join(filas)
 
 
 # ---------------------------------------------------------------- reglas en español

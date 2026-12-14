@@ -1,8 +1,11 @@
 """Demostración del prototipo por niveles.
 
-Uso: python -m src.main        (demostración completa)
-     python -m src.main 1      (solo el nivel 1, 2, 3 o la integración, 4)
-     python -m src.main vivo   (la docente escribe las entradas)
+Uso: BME280 
+     python -m pytest
+     python -m src.main 4
+     python -m src.main vivo (topico unl/lab3/temp) (topico unl//temp) (valor 28.5°C) (valor 28,5°C) (afd eun) (afd eum) (glc st>nyh<nxev) (glc s(t>nxev) regla si (temp > 30) entonces encender ventilador
+     python -m src.main 1      
+       
 """
 import sys
 
